@@ -1,0 +1,14 @@
+/* Accessify base content styles */
+
+.accessify-keyboard-nav *:focus {
+  outline: 3px solid #7c6ef9 !important;
+  outline-offset: 3px !important;
+}
+
+#accessify-reading-guide {
+  pointer-events: none !important;
+}
+
+#accessify-reading-mask {
+  pointer-events: none !important;
+}

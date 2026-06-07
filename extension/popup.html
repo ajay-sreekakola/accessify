@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="logo">
+        <div class="logo-icon">A</div>
+        <span class="logo-text">Accessify</span>
+      </div>
+      <label class="toggle-wrap" title="Enable/disable accessibility">
+        <input type="checkbox" id="enableToggle" />
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      </label>
+    </div>
+
+    <!-- Not logged in state -->
+    <div id="loginPrompt" class="section hidden">
+      <div class="info-box">
+        <div class="info-icon">🔑</div>
+        <p>Sign in to sync your accessibility settings across all websites.</p>
+      </div>
+      <div class="token-input-group">
+        <input type="password" id="tokenInput" class="input" placeholder="Paste your API token…" />
+        <button id="loginBtn" class="btn btn-primary">Connect</button>
+      </div>
+      <a href="http://localhost:3000" target="_blank" class="open-dashboard-link">Open Accessify Dashboard →</a>
+    </div>
+
+    <!-- Logged in state -->
+    <div id="mainPanel" class="hidden">
+      <div class="user-row">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div>
+          <div class="user-name" id="userName">User</div>
+          <div class="user-status" id="userStatus">● Connected</div>
+        </div>
+        <button id="syncBtn" class="btn btn-sm" title="Sync settings from server">⟳ Sync</button>
+      </div>
+
+      <!-- Current settings summary -->
+      <div class="section">
+        <div class="section-label">Active settings</div>
+        <div id="settingsSummary" class="settings-grid"></div>
+      </div>
+
+      <!-- Quick toggles -->
+      <div class="section">
+        <div class="section-label">Quick toggles</div>
+        <div class="quick-toggles" id="quickToggles">
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="darkMode" />
+            <span class="quick-toggle-label">🌙 Dark mode</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="readingGuide" />
+            <span class="quick-toggle-label">📏 Reading guide</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="stopAnimations" />
+            <span class="quick-toggle-label">⏸ Stop animations</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="highlightLinks" />
+            <span class="quick-toggle-label">🔗 Highlight links</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="focusMode" />
+            <span class="quick-toggle-label">🎯 Focus mode</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="hideAds" />
+            <span class="quick-toggle-label">🚫 Hide ads</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="textToSpeech" />
+            <span class="quick-toggle-label">🔊 Text to speech</span>
+          </label>
+          <label class="quick-toggle">
+            <input type="checkbox" data-setting="largeClickTargets" />
+            <span class="quick-toggle-label">👆 Large targets</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Font size quick control -->
+      <div class="section">
+        <div class="section-label">Font size</div>
+        <div class="font-size-control">
+          <button id="fontDown" class="btn btn-sm">A-</button>
+          <span id="fontSizeVal" class="font-size-val">16px</span>
+          <button id="fontUp" class="btn btn-sm">A+</button>
+        </div>
+      </div>
+
+      <div class="popup-footer">
+        <a href="http://localhost:3000/dashboard" target="_blank" class="btn btn-primary btn-full">Open Full Dashboard</a>
+        <button id="logoutBtn" class="btn btn-ghost">Disconnect</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
